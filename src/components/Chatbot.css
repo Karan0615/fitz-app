@@ -1,0 +1,190 @@
+/* src/components/Chatbot.css */
+
+/* Floating Button */
+.chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000; /* Ensure it's above most content */
+}
+
+.chatbot-toggle-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.chatbot-toggle-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+/* Chat Window */
+.chatbot-window {
+    position: fixed;
+    bottom: 90px; /* Adjust based on button height + margin */
+    right: 20px;
+    width: 350px; /* Fixed width */
+    height: 450px; /* Fixed height */
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.chatbot-header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.chatbot-close-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+}
+
+.chatbot-close-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.chatbot-messages {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f7f7f7;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Space between messages */
+}
+
+.chatbot-message {
+    max-width: 80%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    line-height: 1.4;
+    word-wrap: break-word;
+    font-size: 0.95rem;
+}
+
+.chatbot-message.user {
+    align-self: flex-end;
+    background-color: #007bff;
+    color: white;
+    border-bottom-right-radius: 2px; /* For a 'tail' effect */
+}
+
+.chatbot-message.ai {
+    align-self: flex-start;
+    background-color: #e2e2e2;
+    color: #333;
+    border-bottom-left-radius: 2px; /* For a 'tail' effect */
+}
+
+.chatbot-message.ai.loading {
+    font-style: italic;
+    color: #555;
+    background-color: #f0f0f0;
+}
+
+/* Loading dots animation */
+.loading-dots span {
+    opacity: 0;
+    animation: loadingFade 1s infinite;
+}
+.loading-dots span:nth-child(1) { animation-delay: 0s; }
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes loadingFade {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+
+.chatbot-input-area {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #eee;
+    background-color: #fff;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.chatbot-input-area input {
+    flex-grow: 1;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.chatbot-input-area input:focus {
+    border-color: #007bff;
+}
+
+.chatbot-input-area button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.chatbot-input-area button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+.chatbot-input-area button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .chatbot-window {
+        width: 90%;
+        height: 80vh; /* Take more height on smaller screens */
+        bottom: 10px;
+        right: 5%;
+        left: 5%; /* Center horizontally */
+    }
+    .chatbot-toggle-button {
+        width: 50px;
+        height: 50px;
+        font-size: 1rem;
+    }
+}

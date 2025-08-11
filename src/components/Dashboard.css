@@ -1,0 +1,600 @@
+/* src/components/Dashboard.css */
+
+/* General Layout */
+.dashboard-page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f0f2f5;
+    font-family: 'Arial', sans-serif;
+}
+
+.dashboard {
+    flex-grow: 1;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: 1fr; /* Default: sections stack on small screens */
+    gap: 30px; /* Gap between sections */
+    padding-top: 20px;
+}
+
+/* Tablet and larger: Overview and Food Log Summary side-by-side, Calendar spans full width below */
+@media (min-width: 768px) {
+    .dashboard-content {
+        grid-template-columns: 1fr 1fr; /* Two columns for smaller sections */
+        grid-template-areas:
+            "overview foodlog"
+            "calendar calendar"; /* Calendar spans both columns */
+    }
+
+    .overview-section { grid-area: overview; }
+    .daily-food-log-section { grid-area: foodlog; }
+    .calendar-section { grid-area: calendar; } /* Ensure calendar still spans */
+}
+
+
+/* Desktop and larger: Overview and Food Log Summary in one column, Calendar in a wider second column */
+@media (min-width: 1024px) {
+    .dashboard-content {
+        grid-template-columns: 1.2fr 2fr; /* Two columns: left for info, right for calendar */
+        grid-template-areas:
+            "overview calendar"
+            "foodlog calendar"; /* Food Log below Overview, Calendar spans both rows */
+    }
+
+    .overview-section { grid-area: overview; }
+    .daily-food-log-section { grid-area: foodlog; }
+    .calendar-section { grid-area: calendar; }
+}
+
+
+/* Section Styling */
+.overview-section, .calendar-section, .daily-food-log-section { /* Added daily-food-log-section */
+    background-color: #fdfdff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.overview-section h2, .calendar-section h2, .daily-food-log-section h2 { /* Added daily-food-log-section */
+    color: #333;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Profile Grid */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+@media (min-width: 600px) {
+    .profile-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.profile-item {
+    background-color: #eef4f9;
+    padding: 15px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-label {
+    font-weight: bold;
+    color: #555;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.profile-value {
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.profile-value.verdict {
+    color: #007bff;
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* --- NEW: Daily Food Log Section Styles --- */
+.daily-food-log-section {
+    /* Styles are mostly inherited from .overview-section, etc. */
+}
+
+.daily-food-log-section h2 {
+    /* Styles are mostly inherited from .overview-section h2, etc. */
+}
+
+.daily-food-log-section .flex { /* For the date picker row */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem; /* Equivalent to mb-4 */
+}
+
+.daily-food-log-section label {
+    font-weight: bold;
+    color: #555;
+    font-size: 1rem;
+}
+
+.daily-food-log-section input[type="date"] {
+    padding: 8px 12px; /* Equivalent to p-2 */
+    border: 1px solid #ddd;
+    border-radius: 5px; /* Equivalent to rounded-md */
+    font-size: 0.95rem;
+    background-color: white;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.daily-food-log-section input[type="date"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+
+.daily-food-log-section p.text-lg { /* For "Total Calories" text */
+    font-size: 1.125rem; /* Equivalent to text-lg */
+    font-weight: 600; /* Equivalent to font-semibold */
+    margin-bottom: 1rem; /* Equivalent to mb-4 */
+    color: #333;
+}
+
+.daily-food-log-section p.text-lg span { /* For the calorie value */
+    color: #007bff; /* Equivalent to text-blue-600 */
+}
+
+.daily-food-log-section p.text-gray-600 { /* For "No food logged" message */
+    color: #6c757d; /* Equivalent to text-gray-600 */
+    font-style: italic;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.daily-food-log-section ul.space-y-2 {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.daily-food-log-section ul.space-y-2 li {
+    background-color: #e6f3ff; /* Equivalent to bg-blue-50 */
+    padding: 12px 15px; /* Equivalent to p-3 */
+    border-radius: 8px; /* Equivalent to rounded-lg */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem; /* Equivalent to space-y-2 */
+    color: #333;
+    font-size: 1rem;
+    border: 1px solid #cce5ff; /* Slightly darker blue border */
+}
+
+.daily-food-log-section ul.space-y-2 li:last-child {
+    margin-bottom: 0; /* Remove margin from last item */
+}
+
+.daily-food-log-section ul.space-y-2 li button {
+    margin-left: 1rem; /* Equivalent to ml-4 */
+    padding: 6px 12px; /* Equivalent to px-3 py-1 */
+    background-color: #dc3545; /* Equivalent to bg-red-500 */
+    color: white;
+    border: none;
+    border-radius: 5px; /* Equivalent to rounded-md */
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.daily-food-log-section ul.space-y-2 li button:hover {
+    background-color: #c82333; /* Equivalent to hover:bg-red-600 */
+}
+/* --- END NEW: Daily Food Log Section Styles --- */
+
+
+/* Calendar Specifics */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-title {
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.calendar-nav {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.calendar-nav:hover {
+    background-color: #0056b3;
+}
+
+.calendar-container {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.calendar-weekdays, .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-weekday {
+    text-align: center;
+    padding: 10px 5px;
+    font-weight: bold;
+    color: #555;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #eee;
+}
+
+.calendar-day {
+    text-align: center;
+    padding: 15px 5px;
+    border: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-size: 1rem;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calendar-day:hover {
+    background-color: #e9ecef;
+}
+
+/* Calendar day states */
+.calendar-day.empty {
+    background-color: #f4f4f4;
+    cursor: default;
+}
+
+.calendar-day.today {
+    border: 2px solid #007bff;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.calendar-day.logged-today {
+    background-color: #d4edda; /* Light green for logged today */
+    color: #155724; /* Dark green text */
+    font-weight: bold;
+}
+
+.calendar-day.logged-past {
+    background-color: #d4edda; /* Light green for past logged workout done */
+    color: #155724; /* Dark green text for past logged workout done */
+}
+
+.calendar-day.partial {
+    background-color:rgb(192, 95, 95); /* Light yellow for workout not done / partial */
+    color:rgb(123, 14, 14); /* Dark yellow text */
+}
+
+.calendar-day.selected {
+    background-color: #cce5ff;
+    border: 2px solid #007bff;
+}
+
+/* Log Modal */
+.log-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+}
+
+.log-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    z-index: 1002;
+    width: 90%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.log-modal h3 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.workout-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.workout-toggle label {
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.toggle-switch {
+    width: 50px;
+    height: 25px;
+    background-color: #ccc;
+    border-radius: 25px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.toggle-switch::before {
+    content: '';
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background-color: white;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch.active {
+    background-color: #28a745;
+}
+
+.toggle-switch.active::before {
+    transform: translateX(25px);
+}
+
+.body-parts-section label {
+    display: block;
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.body-parts-select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    min-height: 120px;
+    appearance: none;
+    background-color: white;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007bff%22%20d%3D%22M287%2069.4L151.7%20204.7c-2.4%202.4-5.6%203.8-9%203.8s-6.6-1.4-9-3.8L5.4%2069.4c-4.8-4.8-4.8-12.5%200-17.3s12.5-4.8%2017.3%200L146%20174.5l123.3-122.4c4.8-4.8%2012.5-4.8%2017.3%200s4.8%2012.5%200%2017.3z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px top 50%;
+    background-size: 12px;
+    cursor: pointer;
+}
+
+.body-parts-select:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.body-parts-select option {
+    padding: 10px;
+}
+
+.save-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    align-self: flex-end;
+    transition: background-color 0.3s ease;
+}
+
+.save-button:hover {
+    background-color: #0056b3;
+}
+
+/* Sidebar Styling */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1050;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidebar-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 250px;
+    height: 100vh;
+    background-color: #2c3e50;
+    color: white;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 1060;
+    transition: left 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #444;
+    margin-bottom: 20px;
+    position: relative; /* Essential for positioning the close button */
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #007bff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Allows user info to take up available space */
+}
+
+.user-name-sidebar {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #f0f0f0;
+}
+
+.user-email-sidebar {
+    font-size: 0.9rem;
+    color: #bbb;
+}
+
+.sidebar-close-button {
+    background-color: #5e3b8a; /* Purple background from your image */
+    color: white;
+    border: none;
+    border-radius: 50%; /* Make it a circle */
+    width: 30px; /* Adjust size as needed */
+    height: 30px; /* Adjust size as needed */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem; /* Size of the 'X' */
+    cursor: pointer;
+    line-height: 1; /* For better vertical alignment of 'X' */
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    margin-left: 10px; /* Space from user info */
+    flex-shrink: 0; /* Prevent it from shrinking */
+}
+
+.sidebar-close-button:hover {
+    background-color: #7a4bb7; /* Lighter purple on hover */
+    transform: rotate(90deg); /* Small rotation effect on hover */
+}
+
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 0 15px;
+    flex-grow: 1;
+}
+
+.sidebar-button {
+    background: none;
+    border: none;
+    color: #f0f0f0;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    margin-bottom: 8px;
+}
+
+.sidebar-button:hover {
+    background-color: #34495e;
+    color: #fff;
+}
+
+.sidebar-button.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+.sidebar-button.active:hover {
+    background-color: #0056b3;
+}
+
+.sidebar-button.logout {
+    margin-top: auto;
+    background-color: #dc3545;
+    color: white;
+}
+
+.sidebar-button.logout:hover {
+    background-color: #c82333;
+}
+
+.sidebar-button.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Loading state */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-size: 1.5rem;
+    color: #555;
+}

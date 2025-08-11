@@ -1,0 +1,256 @@
+/* src/components/Exercises.css */
+
+.exercises-page-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    min-height: 80vh; /* Ensure some height for content */
+}
+
+.exercises-page-title {
+    text-align: center;
+    color: #333;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 15px;
+}
+
+.body-part-list-wrapper {
+    margin-bottom: 30px;
+    padding: 15px;
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+#exUL {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#exName {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px; /* Space between body part buttons */
+}
+
+#exName li {
+    background-color: #eef4f9;
+    padding: 12px 20px;
+    border-radius: 25px; /* Pill shape */
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #007bff;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+    border: 1px solid #cce5ff;
+}
+
+#exName li:hover {
+    background-color: #007bff;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 123, 255, 0.2);
+}
+
+#exName li.selected {
+    background-color: #0056b3; /* Darker blue when selected */
+    color: white;
+    border-color: #0056b3;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
+}
+
+.exercises-display-area {
+    margin-top: 30px;
+    background-color: #fdfdff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.exercises-for-bodypart-title {
+    text-align: center;
+    color: #333;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+#ulExampleBodyPart {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 0;
+    list-style: none;
+}
+
+.bodyExerciseList {
+    background-color: #fdfdff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bodyExerciseList:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+.imageDiv {
+    width: 100%;
+    height: 250px; /* Fixed height for image container */
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid #eee;
+}
+
+.imageDiv img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Ensure entire image is visible, no cropping */
+    display: block;
+}
+
+.nameIntruction {
+    padding: 20px;
+    flex-grow: 1; /* Allows content to expand */
+    display: flex;
+    flex-direction: column;
+}
+
+.exerName h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.targettedMuscle {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.targettedMuscle h4 {
+    color: #333;
+    margin-right: 5px;
+}
+
+.targettedMuscle div {
+    margin-bottom: 8px; /* Space between different muscle/equipment lines */
+}
+
+.targettedMuscle p {
+    display: inline-block; /* Keep secondary muscles on one line if space allows */
+    margin: 0;
+}
+
+.accordian .MuiAccordion-root {
+    box-shadow: none; /* Remove default Material-UI shadow */
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.accordian .MuiAccordionSummary-root {
+    background-color: #f0f2f5;
+    border-bottom: 1px solid #eee;
+    border-radius: 8px 8px 0 0;
+}
+
+.accordian .MuiAccordionSummary-content {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.accordian .MuiAccordionDetails-root {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 0 0 8px 8px;
+}
+
+.accordian .MuiAccordionDetails-root p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* Loading and Error Message Styles */
+.loading, .error-message {
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.loading {
+    background-color: #e0f7fa;
+    color: #007bff;
+}
+
+.error-message {
+    background-color: #ffebee;
+    color: #d32f2f;
+    border: 1px solid #ef9a9a;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .exercises-page-container {
+        margin: 10px auto;
+        padding: 15px;
+    }
+
+    .exercises-page-title {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+
+    #exName {
+        gap: 8px;
+    }
+
+    #exName li {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+
+    .exercises-for-bodypart-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    #ulExampleBodyPart {
+        grid-template-columns: 1fr; /* Stack exercises on very small screens */
+        gap: 20px;
+    }
+
+    .imageDiv {
+        height: 200px;
+    }
+
+    .exerName h2 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+    }
+
+    .targettedMuscle {
+        font-size: 0.9rem;
+    }
+}
